@@ -9,23 +9,26 @@ import java.time.LocalDateTime;
  */
 public class Transaction {
 
-    // Уникальный идентификатор транзакции (генерируется автоматически)
     private String id;
 
-    // Тип операции: доход или расход
     private TransactionType type;
 
-    // Сумма операции (используем BigDecimal для точных расчётов с деньгами!)
     private BigDecimal amount;
 
-    // Категория операции (например, "Еда", "Зарплата", "Развлечения")
     private String category;
 
-    // Описание операции (необязательное поле)
     private String description;
 
-    // Дата и время создания транзакции
     private LocalDateTime dateTime;
+
+    public Transaction() {
+        this.id = "";
+        this.type = TransactionType.INCOME;
+        this.amount = java.math.BigDecimal.ZERO;
+        this.category = "";
+        this.description = "";
+        this.dateTime = java.time.LocalDateTime.now();
+    }
 
     /**
      * Конструктор для создания новой транзакции.

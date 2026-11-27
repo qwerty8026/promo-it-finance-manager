@@ -19,6 +19,11 @@ public class Wallet {
 
     private Map<String, BigDecimal> budgets;
 
+    public Wallet() {
+        this.ownerLogin = "";
+        this.transactions = new ArrayList<>();
+        this.budgets = new HashMap<>();
+    }
 
     public Wallet(String ownerLogin) {
         this.ownerLogin = ownerLogin;
