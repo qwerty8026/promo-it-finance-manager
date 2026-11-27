@@ -8,18 +8,11 @@ import java.util.Objects;
  */
 public class User {
 
-    // Логин пользователя (уникальный идентификатор)
     private String login;
 
-    // Пароль пользователя
-    // В реальном проекте здесь был бы хэш пароля, но для учебного проекта оставим строку
     private String password;
 
-    /**
-     * Конструктор для создания нового пользователя.
-     * @param login логин пользователя
-     * @param password пароль пользователя
-     */
+
     public User(String login, String password) {
         this.login = login;
         this.password = password;
@@ -45,10 +38,7 @@ public class User {
         this.password = password;
     }
 
-    /**
-     * Метод equals для сравнения пользователей по логину.
-     * Нужен для корректной работы коллекций (HashMap, HashSet).
-     */
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -57,10 +47,7 @@ public class User {
         return Objects.equals(login, user.login);
     }
 
-    /**
-     * Метод hashCode для корректной работы с HashMap.
-     * Должен быть переопределён вместе с equals.
-     */
+
     @Override
     public int hashCode() {
         return Objects.hash(login);

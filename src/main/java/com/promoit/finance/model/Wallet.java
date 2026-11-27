@@ -12,20 +12,14 @@ import java.util.Map;
  */
 public class Wallet {
 
-    // Логин владельца кошелька (связь с пользователем)
+
     private String ownerLogin;
 
-    // Список всех транзакций (доходы и расходы)
     private List<Transaction> transactions;
 
-    // Бюджеты по категориям: категория -> лимит суммы
-    // Пример: {"Еда": 5000, "Развлечения": 3000}
     private Map<String, BigDecimal> budgets;
 
-    /**
-     * Конструктор для создания нового кошелька.
-     * @param ownerLogin логин владельца
-     */
+
     public Wallet(String ownerLogin) {
         this.ownerLogin = ownerLogin;
         this.transactions = new ArrayList<>();
@@ -60,29 +54,16 @@ public class Wallet {
         this.budgets = budgets;
     }
 
-    /**
-     * Добавить транзакцию в кошелёк.
-     * @param transaction транзакция для добавления
-     */
+
     public void addTransaction(Transaction transaction) {
         transactions.add(transaction);
     }
 
-    /**
-     * Установить бюджет для категории.
-     * Если бюджет уже существует, он будет перезаписан.
-     * @param category категория (например, "Еда")
-     * @param limit лимит суммы (например, 5000)
-     */
+
     public void setBudget(String category, BigDecimal limit) {
         budgets.put(category, limit);
     }
 
-    /**
-     * Получить текущий баланс кошелька.
-     * Баланс = сумма всех доходов - сумма всех расходов
-     * @return текущий баланс
-     */
     public BigDecimal getBalance() {
         return transactions.stream()
                 .map(transaction -> {
